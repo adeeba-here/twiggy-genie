@@ -4,6 +4,7 @@ from fastapi import FastAPI, Depends
 # BaseModel describes and checks the data a request must contain
 from pydantic import BaseModel, Field
 import auth
+import cart
 from search import search_restaurants
 
 app = FastAPI()
@@ -59,3 +60,20 @@ def restaurants(cuisine: str | None = None, min_rating: float | None = None,
                 max_price: int | None = None, max_eta: int | None = None,
                 user=Depends(auth.current_user)):
     return search_restaurants(user["city"], user["lat"], user["lng"], user["diet"],user["allergens"], cuisine, min_rating, max_price, max_eta)
+
+# what the request to change a cart must contain
+class CartItem(BaseModel):
+    dish_id: str
+    quantity: int = Field(default=1, ge=-50, le=50)  # between -50 and 50
+
+@app.get("/restaurants/{restaurant_id}/menu")
+def menu(restaurant_id: str, user=Depends(auth.current_user)):
+    return cart.get_menu(restaurant_id, user)
+
+@app.get("/cart")
+def show_cart(user=Depends(auth.current_user)):
+    return cart.view_cart(user)
+
+@app.post("/cart")
+def change_cart(item: CartItem, user=Depends(auth.current_user)):
+    return cart.add_to_cart(user, item.dish_id, item.quantity)
