@@ -1,22 +1,61 @@
-# Literal limits a value to fixed choices
+import secrets
 from typing import Literal
-# Query lets a parameter be repeated, giving a list
-from fastapi import FastAPI, Query
+from fastapi import FastAPI, Depends
+# BaseModel describes and checks the data a request must contain
+from pydantic import BaseModel, Field
+import auth
 from search import search_restaurants
 
 app = FastAPI()
 
-# health check
+# only these values are accepted
+Diet = Literal["veg", "jain", "eggetarian", "nonveg"]
+City = Literal["Bengaluru", "Mumbai", "Delhi", "Hyderabad", "Chennai", "Pune"]
+Allergen = Literal["peanut", "tree_nut", "dairy", "gluten", "soy", "egg", "shellfish"]
+
+class Profile(BaseModel):
+    diet: Diet
+    allergens: list[Allergen] = []
+    city: City
+    budget: int = Field(default=500, gt=0)  # gt=0 means greater than zero
+
+# signup needs everything in Profile, plus these
+class Signup(Profile):
+    email: str
+    password: str = Field(min_length=8)
+    address: str
+
+class Login(BaseModel):
+    email: str
+    password: str
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
 
-# parameters with no default are required
+@app.post("/api/signup")
+def signup(data: Signup):
+    return {"token": auth.create_user(**data.model_dump())}
+
+@app.post("/api/login")
+def login(data: Login):
+    return {"token": auth.login(data.email, data.password)}
+
+# required by the judges: a fresh test user each time
+@app.post("/api/eval/token")
+def eval_token(data: Profile):
+    email = f"eval-{secrets.token_hex(8)}@test.local"
+    return {"token": auth.create_user(email, secrets.token_urlsafe(16),
+                                      "Test address", **data.model_dump())}
+
+# show the logged-in user's profile
+@app.get("/me")
+def me(user=Depends(auth.current_user)):
+    return user
+
+# diet, allergens and location now come from the profile, not the URL
 @app.get("/restaurants")
-def restaurants(city: str, lat: float, lng: float,
-                diet: Literal["veg", "jain", "eggetarian", "nonveg"] = "nonveg",
-                exclude: list[str] = Query(default=[]), cuisine: str | None = None,
-                min_rating: float | None = None, max_price: int | None = None,
-                max_eta: int | None = None):
-    return search_restaurants(city, lat, lng, diet, exclude, cuisine,
-                              min_rating, max_price, max_eta)
+def restaurants(cuisine: str | None = None, min_rating: float | None = None,
+                max_price: int | None = None, max_eta: int | None = None,
+                user=Depends(auth.current_user)):
+    return search_restaurants(user["city"], user["lat"], user["lng"], user["diet"],user["allergens"], cuisine, min_rating, max_price, max_eta)
