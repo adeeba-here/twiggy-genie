@@ -1,3 +1,6 @@
+from contextlib import asynccontextmanager
+from mcp_server import mcp, mcp_app
+
 import secrets
 from typing import Literal
 from fastapi import FastAPI, Depends
@@ -8,7 +11,13 @@ import cart
 import orders
 from search import search_restaurants
 
-app = FastAPI()
+# start the MCP server when the app starts, stop it when the app stops
+@asynccontextmanager
+async def lifespan(app):
+    async with mcp.session_manager.run():
+        yield
+
+app = FastAPI(lifespan=lifespan)
 
 # only these values are accepted
 Diet = Literal["veg", "jain", "eggetarian", "nonveg"]
@@ -97,3 +106,6 @@ def track(order_id: int, user=Depends(auth.current_user)):
 @app.post("/orders/{order_id}/cancel")
 def cancel(order_id: int, user=Depends(auth.current_user)):
     return orders.cancel_order(user, order_id)
+
+# must be last, so your other routes are matched first
+app.mount("/", mcp_app)
