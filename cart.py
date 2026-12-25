@@ -34,12 +34,17 @@ def get_menu(restaurant_id, user):
 
 # search dishes across all open restaurants in the user's city
 def search_dishes(user, keywords, min_spice=0, max_price=None):
-        # GUARD: "sweet" is a taste, not a dish name, so translate it
-    if {"sweet", "sweets", "dessert", "desserts"} & {w.lower() for w in keywords or []}:
-        keywords = ["jamun", "rasmalai", "brownie", "custard", "chikki"]
-        min_spice = 0  # sweets aren't spicy, so don't filter by spice
+# "brownies" becomes "brownie", so plurals still match
+    words = [w.lower().removesuffix("s") for w in keywords or []]
+    sweets = ["jamun", "rasmalai", "brownie", "custard", "chikki"]
+    # sweets aren't spicy, so drop any spice filter
+    if set(words) & {"sweet", "dessert", *sweets}:
+        min_spice = 0
+    # "sweet" is a taste, not a dish name, so translate it
+    if {"sweet", "dessert"} & set(words):
+        words = sweets
     # "chicken biryani" must match both words, in that order
-    patterns = [f"%{w.replace(' ', '%')}%" for w in keywords or []] or ["%"]
+    patterns = [f"%{w.replace(' ', '%')}%" for w in words] or ["%"]
     with get_connection() as conn:
         rows = conn.cursor(row_factory=dict_row).execute(
             """SELECT d.*, r.name AS restaurant, r.lat, r.lng
