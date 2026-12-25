@@ -30,15 +30,16 @@ WHERE r.is_open                      -- never show closed restaurants
   AND d.veg_type = ANY(%(veg_types)s)
   AND (NOT %(jain)s OR d.jain_friendly)
   AND NOT (d.allergens && %(exclude)s::text[])  -- && means "shares any item"
+  AND (%(name)s::text IS NULL OR r.name ILIKE '%%' || %(name)s || '%%')
 GROUP BY r.id
 """
 
 def search_restaurants(city, lat, lng, diet="nonveg", exclude=None, cuisine=None,
-                       min_rating=None, max_price=None, max_eta=None):
+                       min_rating=None, max_price=None, max_eta=None, name=None):
     # values are sent separately from the SQL, which blocks SQL injection
     values = {"city": city, "cuisine": cuisine, "min_rating": min_rating,
               "max_price": max_price, "veg_types": DIETS[diet],
-              "jain": diet == "jain", "exclude": exclude or []}
+              "jain": diet == "jain", "exclude": exclude or [], "name": name}
     with get_connection() as conn:
         rows = conn.cursor(row_factory=dict_row).execute(QUERY, values).fetchall()
 

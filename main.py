@@ -3,6 +3,7 @@ from mcp_server import mcp, mcp_app
 from typing import Annotated
 from pydantic import BeforeValidator
 from allergens import clean_allergens
+import agent
 
 import secrets
 from typing import Literal
@@ -110,6 +111,13 @@ def track(order_id: int, user=Depends(auth.current_user)):
 @app.post("/orders/{order_id}/cancel")
 def cancel(order_id: int, user=Depends(auth.current_user)):
     return orders.cancel_order(user, order_id)
+
+class ChatMessage(BaseModel):
+    message: str = Field(min_length=1, max_length=1000)
+
+@app.post("/api/chat")
+async def chat(data: ChatMessage, user=Depends(auth.current_user),credentials=Depends(auth.bearer)):
+    return await agent.chat(user, credentials.credentials, data.message)
 
 # must be last, so your other routes are matched first
 app.mount("/", mcp_app)

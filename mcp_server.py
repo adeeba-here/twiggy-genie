@@ -87,12 +87,10 @@ def run(function, *args):
 
 # ----- tools: type hints become the input schema, the """text""" the description -----
 @mcp.tool()
-def search_restaurants(cuisine: str | None = None, min_rating: float | None = None,
-                       max_price: int | None = None, max_eta: int | None = None) -> list[Restaurant]:
+def search_restaurants(cuisine: str | None = None, min_rating: float | None = None, max_price: int | None = None, max_eta: int | None = None,name: str | None = None) -> list[Restaurant]:
     """Find open restaurants in the user's city that have dishes safe for the user."""
     u = me()
-    return search.search_restaurants(u["city"], u["lat"], u["lng"], u["diet"], u["allergens"],
-                                     cuisine, min_rating, max_price, max_eta)
+    return search.search_restaurants(u["city"], u["lat"], u["lng"], u["diet"], u["allergens"], cuisine, min_rating, max_price, max_eta, name)
 
 @mcp.tool()
 def get_menu(restaurant_id: str) -> list[Dish]:
@@ -136,6 +134,6 @@ mcp_app = mcp.streamable_http_app(
     json_response=True,
     # only accept requests addressed to these hosts
     transport_security=TransportSecuritySettings(
-        allowed_hosts=[HOST, "127.0.0.1:8000", "localhost:8000"],
+        allowed_hosts=[HOST, "127.0.0.1:*", "localhost:*"],
         allowed_origins=[f"https://{HOST}", "http://127.0.0.1:8000", "http://localhost:6274"]),
 )
