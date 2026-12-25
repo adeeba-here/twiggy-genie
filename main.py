@@ -5,6 +5,7 @@ from fastapi import FastAPI, Depends
 from pydantic import BaseModel, Field
 import auth
 import cart
+import orders
 from search import search_restaurants
 
 app = FastAPI()
@@ -77,3 +78,22 @@ def show_cart(user=Depends(auth.current_user)):
 @app.post("/cart")
 def change_cart(item: CartItem, user=Depends(auth.current_user)):
     return cart.add_to_cart(user, item.dish_id, item.quantity)
+class PlaceOrder(BaseModel):
+    confirmation_id: str
+    confirm_above_2000: bool = False
+
+@app.post("/orders/preview")
+def preview(user=Depends(auth.current_user)):
+    return orders.preview_order(user)
+
+@app.post("/orders")
+def place(data: PlaceOrder, user=Depends(auth.current_user)):
+    return orders.place_order(user, data.confirmation_id, data.confirm_above_2000)
+
+@app.get("/orders/{order_id}")
+def track(order_id: int, user=Depends(auth.current_user)):
+    return orders.track_order(user, order_id)
+
+@app.post("/orders/{order_id}/cancel")
+def cancel(order_id: int, user=Depends(auth.current_user)):
+    return orders.cancel_order(user, order_id)
