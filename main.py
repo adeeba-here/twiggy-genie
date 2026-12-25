@@ -1,5 +1,8 @@
 from contextlib import asynccontextmanager
 from mcp_server import mcp, mcp_app
+from typing import Annotated
+from pydantic import BeforeValidator
+from allergens import clean_allergens
 
 import secrets
 from typing import Literal
@@ -26,7 +29,8 @@ Allergen = Literal["peanut", "tree_nut", "dairy", "gluten", "soy", "egg", "shell
 
 class Profile(BaseModel):
     diet: Diet
-    allergens: list[Allergen] = []
+        # clean the words first, then check they're allowed
+    allergens: Annotated[list[Allergen], BeforeValidator(clean_allergens)] = []
     city: City
     budget: int = Field(default=500, gt=0)  # gt=0 means greater than zero
 
