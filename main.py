@@ -4,7 +4,7 @@ from typing import Annotated
 from pydantic import BeforeValidator
 from allergens import clean_allergens
 import agent
-
+from fastapi.responses import FileResponse
 import secrets
 from typing import Literal
 from fastapi import FastAPI, Depends
@@ -119,5 +119,9 @@ class ChatMessage(BaseModel):
 async def chat(data: ChatMessage, user=Depends(auth.current_user),credentials=Depends(auth.bearer)):
     return await agent.chat(user, credentials.credentials, data.message)
 
+# show the chat page at the home address
+@app.get("/")
+def home():
+    return FileResponse("index.html")
 # must be last, so your other routes are matched first
 app.mount("/", mcp_app)

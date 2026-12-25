@@ -51,6 +51,11 @@ class Dish(TypedDict):
     prep_minutes: int
     rating: float
 
+# a Dish plus where it comes from
+class DishHit(Dish):
+    restaurant: str
+    restaurant_id: str
+    eta_minutes: int
 class Item(TypedDict):
     dish_id: str
     name: str
@@ -96,6 +101,14 @@ def search_restaurants(cuisine: str | None = None, min_rating: float | None = No
 def get_menu(restaurant_id: str) -> list[Dish]:
     """List a restaurant's dishes that are safe for the user. spice_level is 1 to 5."""
     return run(cart.get_menu, restaurant_id, me())
+
+@mcp.tool()
+def search_dishes(keywords: list[str] | None = None, min_spice: int = 0, max_price: int | None = None) -> list[DishHit]:
+    """Find safe dishes by words in their name, across the user's city.
+    Each keyword is an alternative. Use ["dessert"] for anything sweet.
+    Rice: ["rice", "biryani", "khichdi"]. Chicken with rice: ["chicken biryani", "chicken fried rice"].
+    Spicy means min_spice 3."""
+    return run(cart.search_dishes, me(), keywords, min_spice, max_price)
 
 @mcp.tool()
 def add_to_cart(dish_id: str, quantity: int = 1) -> Cart:

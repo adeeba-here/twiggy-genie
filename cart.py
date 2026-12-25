@@ -1,7 +1,7 @@
 from fastapi import HTTPException
 from psycopg.rows import dict_row
 from db import get_connection
-from search import DIETS
+from search import DIETS, distance_km
 
 # one row per dish in a user's cart
 TABLES = """
@@ -31,6 +31,32 @@ def get_menu(restaurant_id, user):
             "SELECT * FROM dishes WHERE restaurant_id = %s ORDER BY id",
             (restaurant_id,)).fetchall()
     return [d for d in dishes if not why_blocked(d, user)]
+
+# search dishes across all open restaurants in the user's city
+def search_dishes(user, keywords, min_spice=0, max_price=None):
+        # GUARD: "sweet" is a taste, not a dish name, so translate it
+    if {"sweet", "sweets", "dessert", "desserts"} & {w.lower() for w in keywords or []}:
+        keywords = ["jamun", "rasmalai", "brownie", "custard", "chikki"]
+        min_spice = 0  # sweets aren't spicy, so don't filter by spice
+    # "chicken biryani" must match both words, in that order
+    patterns = [f"%{w.replace(' ', '%')}%" for w in keywords or []] or ["%"]
+    with get_connection() as conn:
+        rows = conn.cursor(row_factory=dict_row).execute(
+            """SELECT d.*, r.name AS restaurant, r.lat, r.lng
+               FROM dishes d JOIN restaurants r ON r.id = d.restaurant_id
+               WHERE r.is_open AND r.city = %(city)s
+                 AND d.name ILIKE ANY(%(patterns)s)
+                 AND d.spice_level >= %(min_spice)s
+                 AND (%(max_price)s::int IS NULL OR d.price <= %(max_price)s::int)
+               ORDER BY d.rating DESC""",
+            {"city": user["city"], "patterns": patterns,
+             "min_spice": min_spice, "max_price": max_price}).fetchall()
+    # same safety guardrail as everywhere else
+    safe = [d for d in rows if not why_blocked(d, user)][:8]
+    for d in safe:
+        km = distance_km(user["lat"], user["lng"], d.pop("lat"), d.pop("lng"))
+        d["eta_minutes"] = round(d["prep_minutes"] + km / 20 * 60)
+    return safe
 
 # the cart's items and total price
 def view_cart(user):
