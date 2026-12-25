@@ -55,6 +55,8 @@
   .bar .field { border-radius:999px; }
   #yesBtn { background:var(--mint); margin:0 16px; }
   #drawer { position:fixed; right:12px; top:68px; width:min(330px,calc(100% - 24px)); background:#fff; border:1px solid var(--line); border-radius:20px; padding:18px; box-shadow:0 16px 40px #2b1b4733; }
+  .qty { border:1px solid var(--line); border-radius:999px; padding:0 9px; font-size:.85rem; }
+  .row { align-items:center; flex-wrap:wrap; }
   .row { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px dashed var(--line); }
 </style>
 </head>
@@ -199,9 +201,33 @@ function showCart(cart) {
     return line;
   };
   $("cart").replaceChildren(make("p", "", cart.items[0].restaurant),
-    ...cart.items.map(i => row(`${i.quantity} × ${i.name}`, "₹" + i.price * i.quantity)),
+    ...cart.items.map(i => {
+      const line = row(`${i.quantity} × ${i.name}`, "₹" + i.price * i.quantity);
+      // buttons to remove one, add one, or remove the dish completely
+      [["−", -1], ["+", 1], ["Remove", -i.quantity]].forEach(([label, change]) => {
+        const button = make("button", "qty", label);
+        button.onclick = () => changeCart(i.dish_id, change);
+        line.append(button);
+      });
+      return line;
+    }),
     row("Total", "₹" + cart.total));
 }
+
+// change the cart without going through the chat
+async function changeCart(dish_id, quantity) {
+  try {
+    showCart(await api("/cart", { dish_id, quantity }));
+    $("yesBtn").hidden = true;          // the old bill is no longer correct
+  } catch (error) { alert(error.message); }
+}
+
+// close the cart when you click or tap anywhere else
+document.addEventListener("click", event => {
+  const path = event.composedPath();    // everything the click passed through
+  if (!path.includes($("drawer")) && !path.includes($("cartBtn"))) $("drawer").hidden = true;
+});
+$("message").onfocus = () => $("drawer").hidden = true;
 
 // switch between the login screen and the chat screen
 async function start() {
