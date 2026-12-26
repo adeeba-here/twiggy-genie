@@ -4,7 +4,7 @@ from typing import Annotated
 from pydantic import BeforeValidator
 from allergens import clean_allergens
 import agent
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 import secrets
 from typing import Literal
 from fastapi import FastAPI, Depends
@@ -14,6 +14,7 @@ import auth
 import cart
 import orders
 from search import search_restaurants
+from google.genai import errors
 
 # start the MCP server when the app starts, stop it when the app stops
 @asynccontextmanager
@@ -22,6 +23,12 @@ async def lifespan(app):
         yield
 
 app = FastAPI(lifespan=lifespan)
+
+# if every Gemini model fails, reply politely instead of crashing
+@app.exception_handler(errors.APIError)
+def model_busy(request, error):
+    return JSONResponse(status_code=503, content={
+        "detail": "Genie is busy right now. Please try again in a minute."})
 
 # only these values are accepted
 Diet = Literal["veg", "jain", "eggetarian", "nonveg"]

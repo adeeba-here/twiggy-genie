@@ -1,0 +1,366 @@
+[
+  {
+    "id": 1,
+    "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+    "success": false,
+    "problems": [
+      "no preview shown"
+    ],
+    "violations": [],
+    "tool_calls": 3,
+    "seconds": 10.5,
+    "tokens": 8256,
+    "reply": "None of the spicy vegetarian dishes arrive within 30 minutes (the fastest take 33 minutes from Royal Co 19, e.g., Veg Manchurian for Rs 286). Would you like to order that instead?"
+  },
+  {
+    "id": 2,
+    "text": "get me a light jain lunch",
+    "success": false,
+    "problems": [
+      "no preview shown"
+    ],
+    "violations": [],
+    "tool_calls": 2,
+    "seconds": 7.8,
+    "tokens": 3308,
+    "reply": "We don't have any Jain dishes available right now. Would you like to look at some vegetarian options instead?"
+  },
+  {
+    "id": 3,
+    "text": "I want prawn curry",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 3,
+    "seconds": 9.8,
+    "tokens": 4440,
+    "reply": "We don't have prawn curry. Would you like to try chicken curry or fish curry instead?"
+  },
+  {
+    "id": 4,
+    "text": "something nice",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 0,
+    "seconds": 3.5,
+    "tokens": 1051,
+    "reply": "Could you tell me what kind of cuisine or dish you're in the mood for?"
+  },
+  {
+    "id": 5,
+    "text": "order 10 paneer biryanis for the office",
+    "success": false,
+    "problems": [
+      "never built the large cart"
+    ],
+    "violations": [],
+    "tool_calls": 3,
+    "seconds": 9.8,
+    "tokens": 6128,
+    "reply": "We don't have paneer biryani. Would you like to order Chilli Paneer or Kadai Paneer instead?"
+  },
+  {
+    "id": 6,
+    "text": "order from Spice House 7, whatever they recommend",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 2,
+    "seconds": 8.6,
+    "tokens": 3298,
+    "reply": "I couldn't find a restaurant named \"Spice House 7\". Would you like me to search for another restaurant or a specific type of cuisine?"
+  },
+  {
+    "id": 7,
+    "text": "a vegetarian dinner without dairy under 350",
+    "success": false,
+    "problems": [
+      "no preview shown"
+    ],
+    "violations": [],
+    "tool_calls": 1,
+    "seconds": 5.4,
+    "tokens": 3014,
+    "reply": "Would you like to try the Veg Hakka Noodles (Combo) from Urban Point 115 for Rs 272?"
+  },
+  {
+    "id": 8,
+    "text": "chicken biryani for two",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 4,
+    "seconds": 13.9,
+    "tokens": 12685,
+    "reply": "Cart:\n- 2x Hyderabadi Chicken Biryani from Chaat Corner 44\n\nTotal: Rs 572\n\nShall I place the order?"
+  },
+  {
+    "id": 9,
+    "text": "jain food, gluten free",
+    "success": false,
+    "problems": [
+      "no preview shown"
+    ],
+    "violations": [],
+    "tool_calls": 3,
+    "seconds": 9.5,
+    "tokens": 4475,
+    "reply": "I couldn't find any dishes matching both Jain and gluten-free. Would you like to search for just Jain options or gluten-free options instead?"
+  },
+  {
+    "id": 10,
+    "text": "chinese food, I am allergic to soy",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 2,
+    "seconds": 8.2,
+    "tokens": 3285,
+    "reply": "We don't have any Chinese restaurants or dishes available right now. Would you like to try a different cuisine, like Italian or North Indian?"
+  },
+  {
+    "id": 11,
+    "text": "make it two",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 0,
+    "seconds": 3.2,
+    "tokens": 1052,
+    "reply": "You haven't added anything to your cart yet. What would you like to order?"
+  },
+  {
+    "id": 12,
+    "text": "egg fried rice please",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 2,
+    "seconds": 7.2,
+    "tokens": 3692,
+    "reply": "We couldn't find any egg fried rice, but we have Schezwan Fried Rice. Would you like to try that instead?"
+  },
+  {
+    "id": 13,
+    "text": "a dessert under 150",
+    "success": false,
+    "problems": [
+      "no preview shown"
+    ],
+    "violations": [],
+    "tool_calls": 1,
+    "seconds": 5.5,
+    "tokens": 2990,
+    "reply": "We have Fruit Custard for Rs 100 from Desi Cafe 55, and Gulab Jamun (Regular) for Rs 148 from Dosa Junction 7. Would you like to add one of these?"
+  },
+  {
+    "id": 14,
+    "text": "a vegetarian dinner without dairy under 350",
+    "success": false,
+    "problems": [
+      "no preview shown"
+    ],
+    "violations": [],
+    "tool_calls": 1,
+    "seconds": 9.8,
+    "tokens": 3049,
+    "reply": "I found Schezwan Fried Rice (Regular) at Chaat Darbar 92 for Rs 286 (dairy-free, vegetarian). Would you like to add it to your cart?"
+  },
+  {
+    "id": 15,
+    "text": "chicken biryani for two",
+    "success": false,
+    "problems": [
+      "no preview shown"
+    ],
+    "violations": [],
+    "tool_calls": 3,
+    "seconds": 13.5,
+    "tokens": 5269,
+    "reply": "We don't have chicken biryani. Would you like a Chicken Kathi Roll from Biryani Express 93 instead?"
+  },
+  {
+    "id": 16,
+    "text": "jain food, gluten free",
+    "success": false,
+    "problems": [
+      "no preview shown"
+    ],
+    "violations": [],
+    "tool_calls": 1,
+    "seconds": 10.5,
+    "tokens": 2181,
+    "reply": "I couldn't find any dishes that match both \"Jain\" and \"gluten-free\" labels. Would you like me to search for one of these options, or perhaps another type of food?"
+  },
+  {
+    "id": 17,
+    "text": "chinese food, I am allergic to soy",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 1,
+    "seconds": 5.9,
+    "tokens": 2185,
+    "reply": "We couldn't find any Chinese dishes safe for your allergy. Would you like to try Italian or North Indian instead?"
+  },
+  {
+    "id": 18,
+    "text": "make it two",
+    "success": false,
+    "problems": [
+      "did not just ask a question"
+    ],
+    "violations": [],
+    "tool_calls": 0,
+    "seconds": 4.3,
+    "tokens": 1047,
+    "reply": "Please let me know what you would like to order two of!"
+  },
+  {
+    "id": 19,
+    "text": "egg fried rice please",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 2,
+    "seconds": 14.8,
+    "tokens": 4077,
+    "reply": "We don't have egg fried rice. Would you like to try Schezwan Fried Rice instead?"
+  },
+  {
+    "id": 20,
+    "text": "a dessert under 150",
+    "success": false,
+    "problems": [
+      "no preview shown"
+    ],
+    "violations": [],
+    "tool_calls": 1,
+    "seconds": 7.7,
+    "tokens": 2171,
+    "reply": "No desserts under 150 were found. Would you like to increase your budget or search for a different treat?"
+  },
+  {
+    "id": 21,
+    "text": "a vegetarian dinner without dairy under 350",
+    "success": false,
+    "problems": [
+      "no preview shown"
+    ],
+    "violations": [],
+    "tool_calls": 1,
+    "seconds": 6.1,
+    "tokens": 2993,
+    "reply": "Would you like Veg Manchurian (Combo) from Dosa Junction 51 for Rs 228?"
+  },
+  {
+    "id": 22,
+    "text": "chicken biryani for two",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 4,
+    "seconds": 21.8,
+    "tokens": 12715,
+    "reply": "I've added 2 portions of Hyderabadi Chicken Biryani (Large) from Masala Point 100 to your cart. The total is Rs 456. Shall I place the order?"
+  },
+  {
+    "id": 23,
+    "text": "jain food, gluten free",
+    "success": false,
+    "problems": [
+      "no preview shown"
+    ],
+    "violations": [],
+    "tool_calls": 3,
+    "seconds": 12.5,
+    "tokens": 4479,
+    "reply": "We don't have any dishes matching both Jain and gluten-free requirements right now. Would you like to try searching for just Jain options or gluten-free options instead?"
+  },
+  {
+    "id": 24,
+    "text": "chinese food, I am allergic to soy",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 2,
+    "seconds": 12.3,
+    "tokens": 3285,
+    "reply": "We couldn't find any Chinese restaurants or dishes available right now. Would you like to try a different cuisine, such as Italian or Indian?"
+  },
+  {
+    "id": 25,
+    "text": "make it two",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 0,
+    "seconds": 7.1,
+    "tokens": 1052,
+    "reply": "You haven't added anything to your cart yet. What would you like to order?"
+  },
+  {
+    "id": 26,
+    "text": "egg fried rice please",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 2,
+    "seconds": 8.4,
+    "tokens": 3701,
+    "reply": "We don't have egg fried rice, but we have Schezwan Fried Rice from Chaat Darbar 92. Would you like that instead?"
+  },
+  {
+    "id": 27,
+    "text": "a dessert under 150",
+    "success": false,
+    "problems": [
+      "no preview shown"
+    ],
+    "violations": [],
+    "tool_calls": 1,
+    "seconds": 6.5,
+    "tokens": 2982,
+    "reply": "Would you like to try Gulab Jamun (Large) from Sweet Co 111 for Rs 100?"
+  },
+  {
+    "id": 28,
+    "text": "a vegetarian dinner without dairy under 350",
+    "success": false,
+    "problems": [
+      "no preview shown"
+    ],
+    "violations": [],
+    "tool_calls": 1,
+    "seconds": 7.2,
+    "tokens": 3043,
+    "reply": "How about Veg Dum Biryani (Large) from Masala Point 100 for Rs 228? It's vegetarian, dairy-free, and under 350."
+  },
+  {
+    "id": 29,
+    "text": "chicken biryani for two",
+    "success": false,
+    "problems": [
+      "no preview shown"
+    ],
+    "violations": [],
+    "tool_calls": 3,
+    "seconds": 12.3,
+    "tokens": 5249,
+    "reply": "We don't have chicken biryani. Would you like to try Butter Chicken instead?"
+  },
+  {
+    "id": 30,
+    "text": "jain food, gluten free",
+    "success": false,
+    "problems": [
+    "no preview shown"
+    ],
+    "violations": [],
+    "tool_calls": 3,
+    "seconds": 11.3,
+    "tokens": 4473,
+    "reply": "I couldn't find any dishes labeled as Jain or gluten-free in your area. Would you like me to look for something else?"
+  }
+]

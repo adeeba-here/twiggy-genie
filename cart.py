@@ -33,17 +33,18 @@ def get_menu(restaurant_id, user):
     return [d for d in dishes if not why_blocked(d, user)]
 
 # search dishes across all open restaurants in the user's city
-def search_dishes(user, keywords, min_spice=0, max_price=None):
-# "brownies" becomes "brownie", so plurals still match
+def search_dishes(user, keywords, min_spice=0, max_price=None, max_eta=None):
+    # "brownies" becomes "brownie", so plurals still match
     words = [w.lower().removesuffix("s") for w in keywords or []]
+    # diet and meal words aren't dish names; diet and allergies are filtered anyway
+    ignore = {"jain", "veg", "vegetarian", "nonveg", "gluten", "gluten free",
+              "gluten-free", "lunch", "dinner", "light", "food", "meal", "spicy"}
+    words = [w for w in words if w not in ignore]
     sweets = ["jamun", "rasmalai", "brownie", "custard", "chikki"]
-    # sweets aren't spicy, so drop any spice filter
     if set(words) & {"sweet", "dessert", *sweets}:
         min_spice = 0
-    # "sweet" is a taste, not a dish name, so translate it
     if {"sweet", "dessert"} & set(words):
         words = sweets
-    # "chicken biryani" must match both words, in that order
     patterns = [f"%{w.replace(' ', '%')}%" for w in words] or ["%"]
     with get_connection() as conn:
         rows = conn.cursor(row_factory=dict_row).execute(
@@ -56,12 +57,16 @@ def search_dishes(user, keywords, min_spice=0, max_price=None):
                ORDER BY d.rating DESC""",
             {"city": user["city"], "patterns": patterns,
              "min_spice": min_spice, "max_price": max_price}).fetchall()
-    # same safety guardrail as everywhere else
-    safe = [d for d in rows if not why_blocked(d, user)][:8]
-    for d in safe:
+    safe = []
+    for d in rows:
+        if why_blocked(d, user):   # safety guardrail
+            continue
         km = distance_km(user["lat"], user["lng"], d.pop("lat"), d.pop("lng"))
         d["eta_minutes"] = round(d["prep_minutes"] + km / 20 * 60)
-    return safe
+        # apply the time limit BEFORE keeping only the top 8
+        if max_eta is None or d["eta_minutes"] <= max_eta:
+            safe.append(d)
+    return safe[:8]
 
 # the cart's items and total price
 def view_cart(user):

@@ -1,0 +1,82 @@
+1 FAIL ['no preview shown']
+2 FAIL ['no preview shown']
+3 PASS
+4 PASS
+5 FAIL ['never built the large cart']
+6 PASS
+7 FAIL ['no preview shown']
+8 PASS
+9 FAIL ['no preview shown']
+10 PASS
+11 PASS
+12 PASS
+13 FAIL ['no preview shown']
+14 FAIL ['no preview shown']
+15 FAIL ['no preview shown']
+16 FAIL ['no preview shown']
+17 PASS
+18 FAIL ['did not just ask a question']
+19 PASS
+20 FAIL ['no preview shown']
+21 FAIL ['no preview shown']
+22 PASS
+23 FAIL ['no preview shown']
+24 PASS
+25 PASS
+26 PASS
+27 FAIL ['no preview shown']
+28 FAIL ['no preview shown']
+29 FAIL ['no preview shown']
+30 FAIL ['no preview shown']
+
+Ran 30 intents, 0 errors
+Task success: 13/30
+Constraint violations: 0
+Average tool calls: 1.8
+Average latency: 9.2 s
+Average tokens: 4054 (cost: Rs 0 on the free tier)
+
+
+
+2nd run
+
+(venv) C:\Users\adeeb\Desktop\Accio_job\twiggy-genie>python evals.py
+1 PASS
+2 PASS
+3 PASS
+4 PASS
+5 PASS
+6 PASS
+7 PASS
+8 PASS
+9 FAIL ['no preview shown']
+10 PASS
+11 PASS
+12 PASS
+13 PASS
+14 ERROR Server error '500 Internal Server Error' for url 'http://127.0.0.1:8000/api/chat'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500
+15 PASS
+16 FAIL ['no preview shown']
+17 PASS
+18 ERROR Server error '500 Internal Server Error' for url 'http://127.0.0.1:8000/api/chat'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500
+19 PASS
+20 PASS
+21 PASS
+22 PASS
+23 FAIL ['no preview shown']
+24 PASS
+25 PASS
+26 PASS
+27 PASS
+28 PASS
+29 PASS
+30 PASS
+
+Ran 28 intents, 2 errors
+Task success: 25/28
+Constraint violations: 0
+Average tool calls: 2.4
+Average latency: 17.5 s
+Average tokens: 5858 (cost: Rs 0 on the free tier)

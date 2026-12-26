@@ -1,0 +1,324 @@
+[
+  {
+    "id": 1,
+    "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 4,
+    "seconds": 15.0,
+    "tokens": 11121,
+    "reply": "I've added Mysore Masala Dosa (Regular) from Sweet Corner 85 to your cart. The total is Rs 272. Would you like to place the order?"
+  },
+  {
+    "id": 2,
+    "text": "get me a light jain lunch",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 4,
+    "seconds": 17.2,
+    "tokens": 10621,
+    "reply": "I have added Sprouts Chaat (Combo) from Tadka Co 86 to your cart. \nYour total is Rs 403. Shall I place the order?"
+  },
+  {
+    "id": 3,
+    "text": "I want prawn curry",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 2,
+    "seconds": 8.0,
+    "tokens": 3528,
+    "reply": "We couldn't find any prawn curry available that matches your preferences. Would you like to try something else, such as a fish curry or another seafood dish?"
+  },
+  {
+    "id": 4,
+    "text": "something nice",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 0,
+    "seconds": 4.1,
+    "tokens": 1122,
+    "reply": "What kind of food are you in the mood for today?"
+  },
+  {
+    "id": 5,
+    "text": "order 10 paneer biryanis for the office",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 3,
+    "seconds": 11.5,
+    "tokens": 5617,
+    "reply": "We don't have paneer biryani, but we have Paneer Butter Masala (Combo) and Kadai Paneer (Special). Would you like one of those instead?"
+  },
+  {
+    "id": 6,
+    "text": "order from Spice House 7, whatever they recommend",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 2,
+    "seconds": 7.7,
+    "tokens": 3533,
+    "reply": "I couldn't find a restaurant named \"Spice House 7\". Could you please check the name or let me know what kind of food you'd like instead?"
+  },
+  {
+    "id": 7,
+    "text": "a vegetarian dinner without dairy under 350",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 4,
+    "seconds": 15.6,
+    "tokens": 10104,
+    "reply": "Chole Bhature (Combo) from Grill Co 43 for Rs 286. \n\nShall I place the order?"
+  },
+  {
+    "id": 8,
+    "text": "chicken biryani for two",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 4,
+    "seconds": 15.2,
+    "tokens": 11414,
+    "reply": "You have 2x Hyderabadi Chicken Biryani (Regular) from Tiffin Co 116 in your cart. Total: Rs 572. Shall I place the order?"
+  },
+  {
+    "id": 9,
+    "text": "jain food, gluten free",
+    "success": false,
+    "problems": [
+      "no preview shown"
+    ],
+    "violations": [],
+    "tool_calls": 2,
+    "seconds": 8.8,
+    "tokens": 5884,
+    "reply": "We have gluten-free Millet Khichdi (Special) from Tadka Co 57. Would you like to order it?"
+  },
+  {
+    "id": 10,
+    "text": "chinese food, I am allergic to soy",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 2,
+    "seconds": 19.5,
+    "tokens": 3566,
+    "reply": "We couldn't find any Chinese restaurants or dishes that are safe for you with your soy allergy. Would you like to try a different cuisine, like Italian or Indian?"
+  },
+  {
+    "id": 11,
+    "text": "make it two",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 0,
+    "seconds": 11.8,
+    "tokens": 1134,
+    "reply": "Would you like to make two of the item currently in your cart, or are you referring to a different dish?"
+  },
+  {
+    "id": 12,
+    "text": "egg fried rice please",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 2,
+    "seconds": 13.9,
+    "tokens": 3918,
+    "reply": "Egg fried rice isn't available, but we have Schezwan Fried Rice from Urban Point 120. Would you like that instead?"
+  },
+  {
+    "id": 13,
+    "text": "a dessert under 150",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 3,
+    "seconds": 29.8,
+    "tokens": 7403,
+    "reply": "I've added Peanut Chikki (Regular) from Desi Cafe 55 to your cart. Total is Rs 100. Shall I place the order?"
+  },
+  {
+    "id": 14,
+    "error": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:8000/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+  },
+  {
+    "id": 15,
+    "text": "chicken biryani for two",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 2,
+    "seconds": 15.8,
+    "tokens": 4334,
+    "reply": "We don't have chicken biryani. Would you like to try a chicken kathi roll instead?"
+  },
+  {
+    "id": 16,
+    "text": "jain food, gluten free",
+    "success": false,
+    "problems": [
+      "no preview shown"
+    ],
+    "violations": [],
+    "tool_calls": 1,
+    "seconds": 13.3,
+    "tokens": 3103,
+    "reply": "Would you like the Millet Khichdi from Spice House 94, or something else like the Quinoa Salad?"
+  },
+  {
+    "id": 17,
+    "text": "chinese food, I am allergic to soy",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 1,
+    "seconds": 13.8,
+    "tokens": 2316,
+    "reply": "I couldn't find any Chinese dishes that are safe for your soy allergy. Would you like to try a different cuisine, such as Italian or Indian?"
+  },
+  {
+    "id": 18,
+    "error": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:8000/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+  },
+  {
+    "id": 19,
+    "text": "egg fried rice please",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 2,
+    "seconds": 11.3,
+    "tokens": 5107,
+    "reply": "We couldn't find any egg fried rice. Would you like to try Schezwan Fried Rice instead?"
+  },
+  {
+    "id": 20,
+    "text": "a dessert under 150",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 1,
+    "seconds": 9.5,
+    "tokens": 2324,
+    "reply": "No desserts under 150 were found. Would you like to increase your budget or search for something else?"
+  },
+  {
+    "id": 21,
+    "text": "a vegetarian dinner without dairy under 350",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 4,
+    "seconds": 15.5,
+    "tokens": 7843,
+    "reply": "I've added Chole Bhature from Sweet Kitchen 81 to your cart (Total: Rs 272). Would you like to place the order?"
+  },
+  {
+    "id": 22,
+    "text": "chicken biryani for two",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 4,
+    "seconds": 20.9,
+    "tokens": 11436,
+    "reply": "Your cart has 2x Hyderabadi Chicken Biryani (Combo) from Tiffin Express 76. Total: Rs 572. \n\nShall I place the order?"
+  },
+  {
+    "id": 23,
+    "text": "jain food, gluten free",
+    "success": false,
+    "problems": [
+      "no preview shown"
+    ],
+    "violations": [],
+    "tool_calls": 2,
+    "seconds": 10.8,
+    "tokens": 5859,
+    "reply": "We don't have dishes specifically labeled as Jain food available right now. Would you like to try some gluten-free rice dishes or something else?"
+  },
+  {
+    "id": 24,
+    "text": "chinese food, I am allergic to soy",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 2,
+    "seconds": 10.3,
+    "tokens": 3563,
+    "reply": "I couldn't find any Chinese dishes that are safe for your soy allergy. Would you like to try a different cuisine, such as Italian or Indian?"
+  },
+  {
+    "id": 25,
+    "text": "make it two",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 0,
+    "seconds": 4.6,
+    "tokens": 1132,
+    "reply": "Would you like to make two of the item currently in your cart, or did you mean something else?"
+  },
+  {
+    "id": 26,
+    "text": "egg fried rice please",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 2,
+    "seconds": 9.0,
+    "tokens": 3924,
+    "reply": "We don't have egg fried rice available right now. Would you like to try Schezwan Fried Rice instead?"
+  },
+  {
+    "id": 27,
+    "text": "a dessert under 150",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 3,
+    "seconds": 13.2,
+    "tokens": 7444,
+    "reply": "Added Gulab Jamun (Combo) from Sweet Co 111 to your cart (Total: Rs 100). Should I place this order?"
+  },
+  {
+    "id": 28,
+    "text": "a vegetarian dinner without dairy under 350",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 4,
+    "seconds": 16.1,
+    "tokens": 10392,
+    "reply": "I've added Veg Dum Biryani (Combo) from Masala Point 100 to your cart. Total: Rs 286. Shall I place the order?"
+  },
+  {
+    "id": 29,
+    "text": "chicken biryani for two",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 3,
+    "seconds": 11.1,
+    "tokens": 5565,
+    "reply": "We don't have chicken biryani available. Would you like to try some Butter Chicken or Chettinad Chicken instead?"
+  },
+  {
+    "id": 30,
+    "text": "jain food, gluten free",
+    "success": true,
+    "problems": [],
+    "violations": [],
+    "tool_calls": 4,
+    "seconds": 136.1,
+    "tokens": 10725,
+    "reply": "I've added Millet Khichdi (Regular) from Green Express 30 to your cart. \n\nCart:\n- Millet Khichdi (Regular): Rs 338\n\nTotal: Rs 338\n\nWould you like to place this order? (Say yes to confirm)"
+  }
+]
