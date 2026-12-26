@@ -74,9 +74,12 @@ Notes on these numbers:
 - The evaluator was corrected between runs. Four intents ask for something no safe, open restaurant in that city sells, so the right answer is to say so. With the corrected rule, the first run would score 17/30.
 - The other 3 failures are "jain food, gluten free", where Genie suggested a dish but did not add it to the cart.
 - The runs were made locally. Prompt and search changes made after the latest run are not reflected.
+- ## Tests
+`pip install pytest`, then `pytest` (guardrail rules; needs `.env`).
 
 ## What I'd do next
 Streaming replies, saved chat history, order preferences from past orders, and live tracking in the chat.
+
 
 ## Built with AI assistance
 I built this with AI coding help. The front end in particular was AI-generated, as my focus is the backend.
