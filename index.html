@@ -52,7 +52,13 @@
   .welcome svg { width:150px; }
   .suggest { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:14px; }
   .bar { display:flex; gap:8px; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); }
-  .bar .field { border-radius:999px; }
+  .bar .field { border-radius:999px; min-width:0; }
+  #micBtn,#soundBtn { flex:none; width:46px; height:46px; border-radius:50%; background:#fff; border:1px solid var(--line); display:grid; place-items:center; }
+  #micBtn svg,#soundBtn svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  #micBtn.listening { background:var(--chilli); color:#fff; }
+  #soundBtn.on { background:var(--mango); }
+  #soundBtn .waves, #soundBtn.on .cross { display:none; }
+  #soundBtn.on .waves { display:inline; }
   #yesBtn { background:var(--mint); margin:0 16px; }
   #drawer { position:fixed; right:12px; top:68px; width:min(330px,calc(100% - 24px)); background:#fff; border:1px solid var(--line); border-radius:20px; padding:18px; box-shadow:0 16px 40px #2b1b4733; }
   .qty { border:1px solid var(--line); border-radius:999px; padding:0 9px; font-size:.85rem; }
@@ -115,6 +121,8 @@
   <button id="yesBtn" class="primary" hidden>Yes, place my order</button>
   <form id="chatForm" class="bar" style="max-width:none;border:0;background:none;border-radius:0;display:flex">
     <input id="message" class="field" placeholder="Try “something spicy under ₹300”" autocomplete="off">
+    <button type="button" id="micBtn" aria-label="Speak your order"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <button type="button" id="soundBtn" aria-label="Read replies aloud"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="waves" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/><path class="cross" d="M16 9l6 6M22 9l-6 6"/></svg></button>
     <button class="primary" id="sendBtn">Send</button>
   </form>
 </div>
@@ -273,7 +281,7 @@ $("authForm").onsubmit = async event => {
 };
 
 // send one chat message
-async function send(text) {
+async function send(text, spoken) {
   if (!text.trim() || $("sendBtn").disabled) return;
   document.querySelector(".welcome")?.remove();
   show(make("div", "msg you", text));
@@ -292,10 +300,64 @@ async function send(text) {
       show(trace);
     }
     show(make("div", "msg", data.reply));
+    speak(data.reply, spoken);
     showCart(data.cart);
     $("yesBtn").hidden = !data.preview;
   } catch (error) { waiting.textContent = error.message; }
   $("sendBtn").disabled = false;
+}
+
+// ----- voice, using the browser's built-in features -----
+let readAloud = false;
+function speak(text, spoken) {
+  if (!readAloud && !spoken) return;     // talk back if you spoke, or sound is on
+  speechSynthesis.cancel();                       // stop the previous reply
+  const speech = new SpeechSynthesisUtterance(text.replaceAll("₹", "rupees "));
+  speech.lang = "en-IN";
+  speechSynthesis.speak(speech);                  // text to speech
+}
+$("soundBtn").onclick = () => {
+  readAloud = !readAloud;
+  $("soundBtn").classList.toggle("on", readAloud);
+  if (!readAloud) speechSynthesis.cancel();
+};
+
+// speech to text (Chrome and Edge support this)
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!Recognition) $("micBtn").hidden = true;      // hide the mic if unsupported
+else {
+  const listener = new Recognition();
+  listener.lang = "en-IN";                        // Indian English
+  listener.continuous = true;       // don't stop at the first short pause
+  listener.interimResults = true;   // give us words while you are still speaking
+  const PAUSE = 2000;               // send after 2 seconds of silence
+  let heard = "", timer, listening = false;
+
+  $("micBtn").onclick = () => {
+    if (listening) return listener.stop();        // tap again to finish early
+    if ($("sendBtn").disabled) return;            // wait for Genie's reply first
+    speechSynthesis.cancel();                     // don't record Genie's voice
+    heard = "";
+    listener.start();
+    listening = true;
+    $("micBtn").classList.add("listening");
+  };
+  // runs each time new words arrive
+  listener.onresult = event => {
+    heard = [...event.results].map(r => r[0].transcript).join(" ").replace(/\s+/g, " ").trim();
+    $("message").value = heard;                   // show the words as you speak
+    clearTimeout(timer);                          // you're still talking: restart the clock
+    timer = setTimeout(() => listener.stop(), PAUSE);
+  };
+  listener.onerror = event => show(make("div", "msg", "Mic problem: " + event.error));
+  // listening has finished, so send what you said
+  listener.onend = () => {
+    clearTimeout(timer);
+    listening = false;
+    $("micBtn").classList.remove("listening");
+    if (heard) send(heard, true);
+    heard = "";
+  };
 }
 
 $("loginTab").onclick = () => setMode(false);

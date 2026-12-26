@@ -103,14 +103,16 @@ def get_menu(restaurant_id: str) -> list[Dish]:
     return run(cart.get_menu, restaurant_id, me())
 
 @mcp.tool()
-def search_dishes(keywords: list[str] | None = None, min_spice: int = 0,
-                max_price: int | None = None, max_eta: int | None = None) -> list[DishHit]:
+def search_dishes(keywords: list[str] | None = None, min_spice: int = 0, max_price: int | None = None, max_eta: int | None = None, max_spice: int = 5) -> list[DishHit]:
     """Find safe dishes by words in their name, across the user's city.
     Diet and allergies are applied automatically; never put them in keywords.
     Each keyword is an alternative. Use ["dessert"] for anything sweet.
     Rice: ["rice", "biryani", "khichdi"]. Chicken with rice: ["chicken biryani", "chicken fried rice"].
-    Spicy means min_spice 3."""
-    return run(cart.search_dishes, me(), keywords, min_spice, max_price, max_eta)
+    Spicy means min_spice 3. Mild or not spicy means max_spice 2."""
+    # named values can't land in the wrong slot
+    return run(lambda: cart.search_dishes(
+        me(), keywords, min_spice=min_spice, max_price=max_price,
+        max_eta=max_eta, max_spice=max_spice))
 
 @mcp.tool()
 def add_to_cart(dish_id: str, quantity: int = 1) -> Cart:

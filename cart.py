@@ -33,10 +33,8 @@ def get_menu(restaurant_id, user):
     return [d for d in dishes if not why_blocked(d, user)]
 
 # search dishes across all open restaurants in the user's city
-def search_dishes(user, keywords, min_spice=0, max_price=None, max_eta=None):
-    # "brownies" becomes "brownie", so plurals still match
+def search_dishes(user, keywords, min_spice=0, max_price=None, max_eta=None, max_spice=5):
     words = [w.lower().removesuffix("s") for w in keywords or []]
-    # diet and meal words aren't dish names; diet and allergies are filtered anyway
     ignore = {"jain", "veg", "vegetarian", "nonveg", "gluten", "gluten free",
               "gluten-free", "lunch", "dinner", "light", "food", "meal", "spicy"}
     words = [w for w in words if w not in ignore]
@@ -52,18 +50,17 @@ def search_dishes(user, keywords, min_spice=0, max_price=None, max_eta=None):
                FROM dishes d JOIN restaurants r ON r.id = d.restaurant_id
                WHERE r.is_open AND r.city = %(city)s
                  AND d.name ILIKE ANY(%(patterns)s)
-                 AND d.spice_level >= %(min_spice)s
+                 AND d.spice_level BETWEEN %(min_spice)s AND %(max_spice)s
                  AND (%(max_price)s::int IS NULL OR d.price <= %(max_price)s::int)
                ORDER BY d.rating DESC""",
-            {"city": user["city"], "patterns": patterns,
-             "min_spice": min_spice, "max_price": max_price}).fetchall()
+            {"city": user["city"], "patterns": patterns, "min_spice": min_spice,
+             "max_spice": max_spice, "max_price": max_price}).fetchall()
     safe = []
     for d in rows:
         if why_blocked(d, user):   # safety guardrail
             continue
         km = distance_km(user["lat"], user["lng"], d.pop("lat"), d.pop("lng"))
         d["eta_minutes"] = round(d["prep_minutes"] + km / 20 * 60)
-        # apply the time limit BEFORE keeping only the top 8
         if max_eta is None or d["eta_minutes"] <= max_eta:
             safe.append(d)
     return safe[:8]
